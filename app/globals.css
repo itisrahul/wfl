@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  body {
+    @apply bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  /* Reading body — serif for article content */
+  .font-reading {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 1.125rem;
+    line-height: 1.9;
+  }
+}
+
+@layer components {
+  .sans { font-family: 'Inter', system-ui, sans-serif; }
+
+  /* ── Tag pills ── */
+  .tag-health    { @apply bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300; }
+  .tag-finance   { @apply bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300; }
+  .tag-nutrition { @apply bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300; }
+  .tag-lifestyle { @apply bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300; }
+  .tag-debt      { @apply bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300; }
+  .tag-sleep     { @apply bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300; }
+  .tag-sip       { @apply bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300; }
+  .tag-investing { @apply bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300; }
+  .tag-retirement{ @apply bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300; }
+  .tag-fire      { @apply bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300; }
+
+  /* ── Calculator CTA pill ── */
+  .calc-pill {
+    @apply inline-flex items-center gap-1.5 text-xs font-semibold
+           bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300
+           border border-teal-200 dark:border-teal-800
+           px-3 py-1.5 rounded-lg hover:bg-teal-100 transition-colors;
+  }
+  .calc-pill-finance {
+    @apply inline-flex items-center gap-1.5 text-xs font-semibold
+           bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300
+           border border-amber-200 dark:border-amber-800
+           px-3 py-1.5 rounded-lg hover:bg-amber-100 transition-colors;
+  }
+
+  /* ── Article prose ── */
+  .article-body h2 {
+    @apply text-2xl font-bold text-gray-900 dark:text-gray-100 mt-10 mb-4 leading-snug;
+  }
+  .article-body h3 {
+    @apply text-xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-3;
+  }
+  .article-body p { @apply mb-6 text-gray-700 dark:text-gray-300 leading-8; }
+  .article-body ul, .article-body ol { @apply mb-6 pl-6 space-y-2; }
+  .article-body li { @apply text-gray-700 dark:text-gray-300 leading-7; }
+  .article-body blockquote {
+    @apply border-l-4 border-teal-500 pl-5 my-8 italic text-gray-600 dark:text-gray-400 text-xl leading-relaxed;
+  }
+  .article-body strong { @apply font-bold text-gray-900 dark:text-gray-100; }
+}
+
+/* Print */
+@media print {
+  header, footer, nav, aside { display: none !important; }
+  body { background: white !important; }
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-thumb { @apply bg-gray-300 dark:bg-gray-600 rounded-full; }
